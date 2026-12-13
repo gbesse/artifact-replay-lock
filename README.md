@@ -72,3 +72,12 @@ Pruebas de dominio, casos límite e interfaz FR/EN/ES. CI prueba Python 3.11/3.1
 ## Sources / Fuentes
 
 - https://slsa.dev/spec/v1.2/provenance
+
+
+## Mise à jour / Update / Actualización
+
+Les chemins équivalents dans le manifeste sont rejetés pour éviter deux reçus et deux lectures du même chemin.
+
+Reject equivalent manifest paths to avoid two receipts and two reads for the same path.
+
+Rechazar rutas equivalentes del manifiesto para evitar dos recibos y dos lecturas para la misma ruta.
