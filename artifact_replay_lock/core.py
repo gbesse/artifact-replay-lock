@@ -6,11 +6,15 @@ def run(data):
     root=Path(data['root']).absolute();files=data['files'];maximum=integer(data.get('maximum_total_bytes',100_000_000),1,100_000_000)
     if not root.is_dir() or len(files)>1000:raise ValueError('root_or_size')
     unique_ids(files,'path');rows=[];total=0
+    normalized = set()
     for item in files:
         raw=item['path']
         if not isinstance(raw,str):raise ValueError('path')
         rel=Path(raw)
         if rel.is_absolute() or '..' in rel.parts or not rel.parts:raise ValueError('path')
+        if rel in normalized:
+            raise ValueError('Chemin répété / Duplicate path / Ruta duplicada')
+        normalized.add(rel)
         expected=item.get('expected_sha256')
         if expected is not None and (not isinstance(expected,str) or not re.fullmatch('[0-9a-f]{64}',expected)):raise ValueError('sha256')
         cursor=root;symlink=False
